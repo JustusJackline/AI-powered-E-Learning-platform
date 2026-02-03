@@ -1,0 +1,157 @@
+{% comment %} {% extends "base.html" %} {% endcomment %}
+<DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />    {% comment %} <link href="{% static 'css/base.css' %}" rel="stylesheet"> {% endcomment %}
+{% block title %}Ask Gemini{% endblock %}
+</head>
+<body>
+{% block content %}
+
+<!-- Floating AI Button -->
+<div id="ai-toggle">
+<i class="fa-regular fa-message"></i>
+</div>
+
+<!-- Chat Panel -->
+<div id="chat-panel">
+    <div class="chat-header">
+        <span>Gemini Assistant</span>
+        <button id="close-chat">×</button>
+    </div>
+
+    <div class="chat-body">
+        {% if gemini_response %}
+            <div class="bot-message">
+                {{ gemini_response|linebreaks }}
+            </div>
+        {% endif %}
+    </div>
+
+    <form method="post" class="chat-input">
+        {% csrf_token %}
+        <textarea name="prompt" placeholder="Ask Gemini..." required>{{ user_prompt }}</textarea>
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+{% endblock %}
+<script>
+    const toggleBtn = document.getElementById("ai-toggle");
+    const chatPanel = document.getElementById("chat-panel");
+    const closeBtn = document.getElementById("close-chat");
+
+    toggleBtn.addEventListener("click", () => {
+        chatPanel.style.display = "flex";
+    });
+
+    closeBtn.addEventListener("click", () => {
+        chatPanel.style.display = "none";
+    });
+</script>
+
+
+<style>
+
+
+/* Floating AI button */
+#ai-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background:#DCEDE0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 1000;
+     color:#56A668;
+}
+
+#ai-toggle img {
+    width: 35px;
+}
+
+/* Chat panel */
+#chat-panel {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 360px;
+    height: 480px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    display: none;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+/* Header */
+.chat-header {
+    background: #1f2937;
+    color: #fff;
+    padding: 12px 16px;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Chat body */
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f9fafb;
+}
+
+/* Messages */
+.bot-message {
+    background: #e5e7eb;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Input area */
+.chat-input {
+    display: flex;
+    border-top: 1px solid #e5e7eb;
+}
+
+.chat-input textarea {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    resize: none;
+    font-size: 14px;
+}
+
+.chat-input button {
+    background: #1f2937;
+     color:#56A668;
+    border: none;
+    padding: 0 16px;
+    cursor: pointer;
+}
+
+
+</style>
+
